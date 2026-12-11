@@ -1,10 +1,16 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
+import type { UserRole } from '../database/models';
 import { SESSION_COOKIE } from './auth.constants';
 
 export interface AuthenticatedRequest extends Request {
   userId?: string;
+  userRole?: UserRole;
+}
+
+function isValidRole(role: unknown): role is UserRole {
+  return role === 'admin' || role === 'manager' || role === 'client';
 }
 
 function readCookieFromHeader(cookieHeader: string | undefined, name: string): string | undefined {
@@ -33,20 +39,21 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('Войдите в аккаунт');
     }
 
-    let payload: { sub?: unknown };
+    let payload: { sub?: unknown; role?: unknown };
     try {
-      payload = this.jwtService.verify<{ sub?: unknown }>(token, {
+      payload = this.jwtService.verify<{ sub?: unknown; role?: unknown }>(token, {
         algorithms: ['HS256'],
       });
     } catch {
       throw new UnauthorizedException('Сессия истекла или недействительна');
     }
 
-    if (typeof payload?.sub !== 'string' || !payload.sub) {
+    if (typeof payload?.sub !== 'string' || !payload.sub || !isValidRole(payload.role)) {
       throw new UnauthorizedException('Некорректный токен');
     }
 
     request.userId = payload.sub;
+    request.userRole = payload.role;
     return true;
   }
 

@@ -6,6 +6,9 @@ export class CarList {
   @Input() cars: Car[] = [];
   @Input() saving = false;
   @Input() loading = false;
+  @Input() canManage = false;
+  @Input() canDelete = false;
+  @Input() currentUserId = '';
   @Output() edit = new EventEmitter<Car>();
   @Output() rent = new EventEmitter<Car>();
   @Output() returned = new EventEmitter<Car>();

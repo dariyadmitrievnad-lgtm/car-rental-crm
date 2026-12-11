@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
 import { SessionUser } from '../interfaces/user';
 import { UsersService } from './users.service';
@@ -7,6 +7,9 @@ import { UsersService } from './users.service';
 export class AuthService {
   private readonly usersService = inject(UsersService);
   readonly currentUser = signal<SessionUser | null>(null);
+  readonly role = computed(() => this.currentUser()?.role ?? null);
+  readonly isAdmin = computed(() => this.role() === 'admin');
+  readonly isStaff = computed(() => this.role() === 'admin' || this.role() === 'manager');
   private sessionChecked = false;
 
   setSession(user: SessionUser): void {

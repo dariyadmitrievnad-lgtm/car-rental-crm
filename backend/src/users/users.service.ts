@@ -10,7 +10,7 @@ import type { Response } from 'express';
 import { SESSION_COOKIE, SESSION_DURATION_SECONDS } from '../shared/auth/auth.constants';
 import { hashPassword, verifyPassword } from '../shared/auth/password.util';
 import { DatabaseService } from '../shared/database/database.service';
-import type { UserDbRecord } from '../shared/database/models';
+import type { UserDbRecord, UserRole } from '../shared/database/models';
 import type { CreateUserDto } from './dto/create-user.dto';
 import type { LoginDto } from './dto/login.dto';
 
@@ -18,6 +18,7 @@ export interface SafeUser {
   id: string;
   name: string;
   email: string;
+  role: UserRole;
 }
 
 @Injectable()
@@ -55,6 +56,7 @@ export class UsersService {
       name: dto.name,
       email: dto.email,
       passwordHash: await hashPassword(dto.password),
+      role: 'client',
     };
 
     const created = await this.databaseService.createUser(user);
@@ -67,7 +69,7 @@ export class UsersService {
       throw new UnauthorizedException('Неверный email или пароль');
     }
 
-    const token = this.jwtService.sign({ sub: user.id });
+    const token = this.jwtService.sign({ sub: user.id, role: user.role });
     response.cookie(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: 'lax',
@@ -100,6 +102,7 @@ export class UsersService {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     };
   }
 }

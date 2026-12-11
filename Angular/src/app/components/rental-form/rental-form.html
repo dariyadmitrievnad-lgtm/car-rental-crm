@@ -12,16 +12,31 @@
     </button>
   </div>
   <p class="modal-description">
-    {{ selectedCar?.brand }} {{ selectedCar?.model }} ·
-    {{ selectedCar?.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+    @if (selectedCar; as car) {
+      {{ car.brand }} {{ car.model }} ({{ car.plateNumber }}) ·
+      {{ car.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+    } @else {
+      Выберите свободный автомобиль и заполните данные водителя.
+    }
   </p>
   @if (validationError() || error) {
     <p class="notice notice-error" role="alert">{{ validationError() || error }}</p>
   }
   <form #rentForm="ngForm" (ngSubmit)="onSubmit(rentForm)" novalidate>
     <div class="form-field">
-      <label for="renter-name">Имя клиента</label
-      ><input
+      <label for="rent-car">Автомобиль (марка, модель, госномер)</label>
+      <select id="rent-car" name="carId" [(ngModel)]="rent.carId" required>
+        @for (car of availableCars; track car.id) {
+          <option [value]="car.id">
+            {{ car.brand }} {{ car.model }} · {{ car.plateNumber }} —
+            {{ car.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+          </option>
+        }
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="renter-name">Имя и фамилия водителя</label>
+      <input
         id="renter-name"
         name="renterName"
         [(ngModel)]="rent.renterName"
@@ -31,19 +46,63 @@
         placeholder="Имя и фамилия"
       />
     </div>
-    <div class="form-field">
-      <label for="return-date">Дата возврата</label
-      ><input
-        id="return-date"
-        name="returnDate"
-        type="date"
-        [(ngModel)]="rent.returnDate"
-        required
-        [min]="today"
-      />
+    <div class="form-row">
+      <div class="form-field">
+        <label for="driver-license">Водительское удостоверение</label>
+        <input
+          id="driver-license"
+          name="driverLicense"
+          [(ngModel)]="rent.driverLicense"
+          required
+          [pattern]="licensePattern"
+          maxlength="12"
+          placeholder="77 12 345678"
+        />
+        <small class="field-hint">10 цифр, например 77 12 345678</small>
+      </div>
+      <div class="form-field">
+        <label for="driving-experience">Стаж вождения, лет</label>
+        <input
+          id="driving-experience"
+          name="drivingExperience"
+          type="number"
+          [(ngModel)]="rent.drivingExperience"
+          required
+          min="1"
+          max="70"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="renter-phone">Контактный телефон</label>
+        <input
+          id="renter-phone"
+          name="renterPhone"
+          type="tel"
+          [(ngModel)]="rent.renterPhone"
+          required
+          [pattern]="phonePattern"
+          maxlength="20"
+          placeholder="+7 (999) 123-45-67"
+        />
+      </div>
+      <div class="form-field">
+        <label for="return-date">Дата возврата</label>
+        <input
+          id="return-date"
+          name="returnDate"
+          type="date"
+          [(ngModel)]="rent.returnDate"
+          required
+          [min]="today"
+        />
+      </div>
     </div>
     @if (rentForm.invalid && rentForm.submitted) {
-      <p class="field-error form-error">Укажите имя клиента и дату возврата.</p>
+      <p class="field-error form-error">
+        Проверьте выбранный автомобиль, ФИО, права (10 цифр), стаж, телефон и дату возврата.
+      </p>
     }
     <div class="modal-actions">
       <button
@@ -53,7 +112,11 @@
         [disabled]="saving"
       >
         Отмена</button
-      ><button class="button button-primary" type="submit" [disabled]="saving">
+      ><button
+        class="button button-primary"
+        type="submit"
+        [disabled]="saving || !availableCars.length"
+      >
         {{ saving ? 'Сохраняем…' : 'Оформить аренду' }}
       </button>
     </div>

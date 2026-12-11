@@ -1,7 +1,10 @@
+export type UserRole = 'admin' | 'manager' | 'client';
+
 export interface SessionUser {
   id: string;
   name: string;
   email: string;
+  role: UserRole;
 }
 
 export interface RegisterRequest {

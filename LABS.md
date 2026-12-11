@@ -27,6 +27,8 @@
 | Проверить email при регистрации | GET | `/users/check-email?email=...` |
 | Создать аккаунт | POST | `/users` |
 | Загрузить автопарк | GET | `/cars` |
-| Добавить автомобиль | POST | `/cars` |
-| Изменить автомобиль / оформить или завершить аренду | PUT | `/cars/:id` |
-| Удалить свободный автомобиль | DELETE | `/cars/:id` |
+| Добавить автомобиль (`admin`, `manager`) | POST | `/cars` |
+| Изменить автомобиль (`admin`, `manager`) | PUT | `/cars/:id` |
+| Оформить аренду (водительские данные) | POST | `/cars/:id/rent` |
+| Вернуть автомобиль (`admin`, `manager`) | POST | `/cars/:id/return` |
+| Удалить свободный автомобиль (`admin`) | DELETE | `/cars/:id` |

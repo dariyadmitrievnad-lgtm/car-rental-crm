@@ -1,4 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
+import { AuthService } from '../../shared/services/auth.service';
 import { CarsService } from '../../shared/services/cars.service';
 import { Car, CarFormData, RentalFormData } from '../../shared/interfaces/car';
 import { extractServerError } from '../../shared/constants';
@@ -7,11 +8,18 @@ import { RentalForm } from '../../components/rental-form/rental-form';
 
 @Component({ selector: 'crm-dashboard', templateUrl: './dashboard.html', standalone: false })
 export class Dashboard implements OnInit {
+  private readonly auth = inject(AuthService);
   private readonly carsService = inject(CarsService);
   @ViewChild(CarForm) carForm!: CarForm;
   @ViewChild(RentalForm) rentalForm!: RentalForm;
   @ViewChild('deleteDialog') deleteDialog!: ElementRef<HTMLDialogElement>;
+  readonly isStaff = this.auth.isStaff;
+  readonly isAdmin = this.auth.isAdmin;
+  readonly currentUser = this.auth.currentUser;
   readonly cars = signal<Car[]>([]);
+  readonly availableCars = computed(() =>
+    this.cars().filter((car) => car.status === 'available'),
+  );
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly notice = signal('');
@@ -41,17 +49,18 @@ export class Dashboard implements OnInit {
   }
 
   openCarForm(car: Car | null = null): void {
+    if (!this.isStaff()) return;
     this.formError.set('');
     this.carForm.open(car);
   }
 
-  openRentForm(car: Car): void {
+  openRentForm(car: Car | null = null): void {
     this.formError.set('');
     this.rentalForm.open(car);
   }
 
   saveCar(data: CarFormData): void {
-    if (this.saving()) return;
+    if (this.saving() || !this.isStaff()) return;
     if (!data.values.brand || !data.values.model) {
       this.formError.set('Укажите марку и модель автомобиля.');
       return;
@@ -66,12 +75,7 @@ export class Dashboard implements OnInit {
     this.formError.set('');
     const oldCar = this.cars().find((car) => car.id === data.id);
     const request = oldCar
-      ? this.carsService.updateCar(oldCar.id, {
-          ...data.values,
-          status: oldCar.status,
-          renterName: oldCar.renterName,
-          returnDate: oldCar.returnDate,
-        })
+      ? this.carsService.updateCar(oldCar.id, data.values)
       : this.carsService.createCar(data.values);
     request.subscribe({
       next: (car) => {
@@ -92,14 +96,11 @@ export class Dashboard implements OnInit {
     this.saving.set(true);
     this.formError.set('');
     this.carsService
-      .updateCar(car.id, {
-        brand: car.brand,
-        model: car.model,
-        year: car.year,
-        plateNumber: car.plateNumber,
-        pricePerDay: car.pricePerDay,
-        status: 'rented',
+      .rentCar(car.id, {
         renterName: data.renterName,
+        driverLicense: data.driverLicense,
+        drivingExperience: data.drivingExperience,
+        renterPhone: data.renterPhone,
         returnDate: data.returnDate,
       })
       .subscribe({
@@ -113,41 +114,31 @@ export class Dashboard implements OnInit {
   }
 
   returnCar(car: Car): void {
-    if (this.saving()) return;
+    if (this.saving() || !this.isStaff()) return;
     this.saving.set(true);
     this.actionError.set('');
-    this.carsService
-      .updateCar(car.id, {
-        brand: car.brand,
-        model: car.model,
-        year: car.year,
-        plateNumber: car.plateNumber,
-        pricePerDay: car.pricePerDay,
-        status: 'available',
-        renterName: '',
-        returnDate: '',
-      })
-      .subscribe({
-        next: (updated) => {
-          this.replaceCar(updated);
-          this.showNotice('Автомобиль возвращён в автопарк.');
-        },
-        error: (err: unknown) => {
-          this.saving.set(false);
-          this.actionError.set(extractServerError(err));
-        },
-      });
+    this.carsService.returnCar(car.id).subscribe({
+      next: (updated) => {
+        this.replaceCar(updated);
+        this.showNotice('Автомобиль возвращён в автопарк.');
+      },
+      error: (err: unknown) => {
+        this.saving.set(false);
+        this.actionError.set(extractServerError(err));
+      },
+    });
   }
 
   openDeleteForm(car: Car): void {
-    if (car.status === 'rented') return;
+    if (car.status === 'rented' || !this.isAdmin()) return;
     this.selectedCar = car;
     this.formError.set('');
     this.deleteDialog.nativeElement.showModal();
   }
 
   deleteCar(): void {
-    if (!this.selectedCar || this.selectedCar.status === 'rented' || this.saving()) return;
+    if (!this.selectedCar || this.selectedCar.status === 'rented' || this.saving() || !this.isAdmin())
+      return;
     const id = this.selectedCar.id;
     this.saving.set(true);
     this.formError.set('');

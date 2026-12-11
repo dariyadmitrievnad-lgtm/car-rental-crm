@@ -1,10 +1,18 @@
 {
   "users": [
     {
+      "id": "user-admin",
+      "name": "Дмитрий Волков",
+      "email": "admin@example.com",
+      "passwordHash": "811ba38ab5f8810a1334f67c03c190da:b9c1d0e2171a5709066f3965d3742da7a25961a9d431737d17600069585e6cf7318fd5aaa115ced863f0788c374959d37219be6e91c0c514a7999ea1bc6a8818",
+      "role": "admin"
+    },
+    {
       "id": "user-1",
       "name": "Алексей Смирнов",
       "email": "manager@example.com",
-      "passwordHash": "bd53a4777caf88ba89ba159d8ab63049:7068bcb6073d857df96f126d16d62fdb1e22901b01ee801ed938df97794c234b9e89c63f95ccf62aefe16fbc66d4ab5dd011f353b4bf115c74ab15f42d612af5"
+      "passwordHash": "bd53a4777caf88ba89ba159d8ab63049:7068bcb6073d857df96f126d16d62fdb1e22901b01ee801ed938df97794c234b9e89c63f95ccf62aefe16fbc66d4ab5dd011f353b4bf115c74ab15f42d612af5",
+      "role": "manager"
     }
   ],
   "cars": [
@@ -16,7 +24,11 @@
       "plateNumber": "А123ВС77",
       "pricePerDay": 2100,
       "status": "available",
+      "renterUserId": "",
       "renterName": "",
+      "driverLicense": "",
+      "drivingExperience": null,
+      "renterPhone": "",
       "returnDate": ""
     },
     {
@@ -27,7 +39,11 @@
       "plateNumber": "В456ЕК77",
       "pricePerDay": 2000,
       "status": "rented",
+      "renterUserId": "",
       "renterName": "Иван Петров",
+      "driverLicense": "77 14 582910",
+      "drivingExperience": 5,
+      "renterPhone": "+7 (915) 234-56-78",
       "returnDate": "2026-12-20"
     },
     {
@@ -38,7 +54,11 @@
       "plateNumber": "Е789КМ77",
       "pricePerDay": 2600,
       "status": "available",
+      "renterUserId": "",
       "renterName": "",
+      "driverLicense": "",
+      "drivingExperience": null,
+      "renterPhone": "",
       "returnDate": ""
     },
     {
@@ -49,7 +69,11 @@
       "plateNumber": "К234НО77",
       "pricePerDay": 1800,
       "status": "available",
+      "renterUserId": "",
       "renterName": "",
+      "driverLicense": "",
+      "drivingExperience": null,
+      "renterPhone": "",
       "returnDate": ""
     },
     {
@@ -60,7 +84,11 @@
       "plateNumber": "М567РС77",
       "pricePerDay": 2200,
       "status": "rented",
+      "renterUserId": "",
       "renterName": "Ольга Кузнецова",
+      "driverLicense": "52 19 410382",
+      "drivingExperience": 3,
+      "renterPhone": "+7 (920) 876-54-32",
       "returnDate": "2026-12-25"
     },
     {
@@ -71,7 +99,11 @@
       "plateNumber": "Н890ТУ77",
       "pricePerDay": 2300,
       "status": "available",
+      "renterUserId": "",
       "renterName": "",
+      "driverLicense": "",
+      "drivingExperience": null,
+      "renterPhone": "",
       "returnDate": ""
     }
   ]

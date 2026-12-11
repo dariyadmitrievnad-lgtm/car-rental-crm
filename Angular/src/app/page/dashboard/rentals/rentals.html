@@ -2,8 +2,14 @@
   <div class="page-heading">
     <div>
       <p class="eyebrow">Рабочее пространство</p>
-      <h1>Аренды</h1>
-      <p class="page-description">Автомобили, которые сейчас выданы клиентам.</p>
+      <h1>{{ isStaff() ? 'Аренды' : 'Мои аренды' }}</h1>
+      <p class="page-description">
+        {{
+          isStaff()
+            ? 'Автомобили, которые сейчас выданы клиентам.'
+            : 'Автомобили, оформленные на ваш аккаунт.'
+        }}
+      </p>
     </div>
   </div>
   <div class="rentals-content">
@@ -25,13 +31,13 @@
       } @else if (rentedCars().length) {
         <table class="car-table">
           <thead>
-          <tr>
-            <th scope="col">Автомобиль</th>
-            <th scope="col">Госномер</th>
-            <th scope="col">Клиент</th>
-            <th scope="col">Вернуть до</th>
-            <th scope="col" class="actions-heading">Действия</th>
-          </tr>
+            <tr>
+              <th scope="col">Автомобиль</th>
+              <th scope="col">Госномер</th>
+              <th scope="col">Водитель</th>
+              <th scope="col">Вернуть до</th>
+              <th scope="col" class="actions-heading">Действия</th>
+            </tr>
           </thead>
           <tbody>
             @for (car of rentedCars(); track car.id) {
@@ -43,17 +49,29 @@
                 <td data-label="Госномер">
                   <span class="plate-number">{{ car.plateNumber }}</span>
                 </td>
-                <td data-label="Клиент">{{ car.renterName }}</td>
+                <td data-label="Водитель">
+                  <strong>{{ car.renterName }}</strong
+                  ><br />
+                  <small
+                    >ВУ {{ car.driverLicense }} · стаж {{ car.drivingExperience }} г.<br />{{
+                      car.renterPhone
+                    }}</small
+                  >
+                </td>
                 <td data-label="Вернуть до">{{ car.returnDate | date: 'dd.MM.yyyy' }}</td>
                 <td class="car-actions">
-                  <button
-                    class="button button-small button-neutral"
-                    type="button"
-                    (click)="returnCar(car)"
-                    [disabled]="saving()"
-                  >
-                    Вернуть
-                  </button>
+                  @if (isStaff()) {
+                    <button
+                      class="button button-small button-neutral"
+                      type="button"
+                      (click)="returnCar(car)"
+                      [disabled]="saving()"
+                    >
+                      Вернуть
+                    </button>
+                  } @else {
+                    <small>Возврат через менеджера</small>
+                  }
                 </td>
               </tr>
             }
@@ -61,7 +79,7 @@
         </table>
       } @else {
         <div class="empty-state">
-          <h2>Активных аренд нет</h2>
+          <h2>{{ isStaff() ? 'Активных аренд нет' : 'У вас пока нет активных аренд' }}</h2>
           <p>Оформить аренду можно на странице «Автопарк».</p>
         </div>
       }

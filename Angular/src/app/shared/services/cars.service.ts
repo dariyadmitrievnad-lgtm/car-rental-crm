@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API_URL } from '../constants';
-import { Car, CarDraft, UpdateCarPayload } from '../interfaces/car';
+import { Car, CarDraft, RentCarPayload, UpdateCarPayload } from '../interfaces/car';
 
 @Injectable({ providedIn: 'root' })
 export class CarsService {
@@ -19,6 +19,14 @@ export class CarsService {
 
   updateCar(id: string, car: UpdateCarPayload): Observable<Car> {
     return this.http.put<Car>(`${this.url}/${id}`, car);
+  }
+
+  rentCar(id: string, payload: RentCarPayload): Observable<Car> {
+    return this.http.post<Car>(`${this.url}/${id}/rent`, payload);
+  }
+
+  returnCar(id: string): Observable<Car> {
+    return this.http.post<Car>(`${this.url}/${id}/return`, {});
   }
 
   deleteCar(id: string): Observable<void> {

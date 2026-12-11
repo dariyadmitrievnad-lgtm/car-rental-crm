@@ -57,9 +57,15 @@
                   ><i class="status-dot" aria-hidden="true"></i>{{ car.status | carStatus }}</span
                 >
                 @if (car.status === 'rented') {
-                  <small
-                    >{{ car.renterName }}<br />до {{ car.returnDate | date: 'dd.MM.yyyy' }}</small
-                  >
+                  @if (canManage) {
+                    <small
+                      >{{ car.renterName }}<br />до {{ car.returnDate | date: 'dd.MM.yyyy' }}</small
+                    >
+                  } @else if (car.renterUserId === currentUserId) {
+                    <small>Ваша аренда<br />до {{ car.returnDate | date: 'dd.MM.yyyy' }}</small>
+                  } @else {
+                    <small>до {{ car.returnDate | date: 'dd.MM.yyyy' }}</small>
+                  }
                 }
               </div>
             </td>
@@ -73,7 +79,7 @@
                 >
                   Оформить
                 </button>
-              } @else {
+              } @else if (canManage) {
                 <button
                   class="button button-small button-neutral"
                   type="button"
@@ -83,44 +89,48 @@
                   Вернуть
                 </button>
               }
-              <button
-                class="icon-button"
-                type="button"
-                [attr.aria-label]="'Редактировать ' + car.brand + ' ' + car.model"
-                title="Редактировать"
-                (click)="edit.emit(car)"
-                [disabled]="saving"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
+              @if (canManage) {
+                <button
+                  class="icon-button"
+                  type="button"
+                  [attr.aria-label]="'Редактировать ' + car.brand + ' ' + car.model"
+                  title="Редактировать"
+                  (click)="edit.emit(car)"
+                  [disabled]="saving"
                 >
-                  <path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z" />
-                </svg>
-              </button>
-              <button
-                class="icon-button delete-button"
-                type="button"
-                [attr.aria-label]="'Удалить ' + car.brand + ' ' + car.model"
-                [title]="
-                  car.status === 'rented' ? 'Сначала верните автомобиль из аренды' : 'Удалить'
-                "
-                (click)="deleteClick.emit(car)"
-                [disabled]="saving || car.status === 'rented'"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z" />
+                  </svg>
+                </button>
+              }
+              @if (canDelete) {
+                <button
+                  class="icon-button delete-button"
+                  type="button"
+                  [attr.aria-label]="'Удалить ' + car.brand + ' ' + car.model"
+                  [title]="
+                    car.status === 'rented' ? 'Сначала верните автомобиль из аренды' : 'Удалить'
+                  "
+                  (click)="deleteClick.emit(car)"
+                  [disabled]="saving || car.status === 'rented'"
                 >
-                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
-                </svg>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
+                  </svg>
+                </button>
+              }
             </td>
           </tr>
         }
