@@ -81,6 +81,14 @@
                 </button>
               } @else if (canManage) {
                 <button
+                  class="button button-small button-outline"
+                  type="button"
+                  (click)="viewRenter.emit(car)"
+                  [disabled]="saving"
+                >
+                  Данные
+                </button>
+                <button
                   class="button button-small button-neutral"
                   type="button"
                   (click)="returned.emit(car)"

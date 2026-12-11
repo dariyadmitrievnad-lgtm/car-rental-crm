@@ -75,12 +75,14 @@
     (edit)="openCarForm($event)"
     (rent)="openRentForm($event)"
     (returned)="returnCar($event)"
+    (viewRenter)="openRenterDetails($event)"
     (deleteClick)="openDeleteForm($event)"
   ></crm-car-list>
 </main>
 <footer class="container page-footer">АвтоПрокат <span>Учёт автомобилей и аренды</span></footer>
 @if (isStaff()) {
   <crm-car-form [saving]="saving()" [error]="formError()" (save)="saveCar($event)"></crm-car-form>
+  <crm-renter-details></crm-renter-details>
 }
 <crm-rental-form
   [availableCars]="availableCars()"

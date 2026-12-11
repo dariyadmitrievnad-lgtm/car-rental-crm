@@ -35,6 +35,7 @@ export class CarsService {
         return {
           ...car,
           renterUserId: '',
+          renterEmail: '',
           renterName: '',
           driverLicense: '',
           drivingExperience: null,
@@ -60,6 +61,7 @@ export class CarsService {
       pricePerDay: dto.pricePerDay,
       status: 'available',
       renterUserId: '',
+      renterEmail: '',
       renterName: '',
       driverLicense: '',
       drivingExperience: null,
@@ -105,10 +107,14 @@ export class CarsService {
       throw new BadRequestException('Дата возврата не может быть в прошлом.');
     }
 
+    const dbUser =
+      user.role === 'client' ? await this.databaseService.getUserById(user.id) : null;
+
     const updated: CarDbRecord = {
       ...existing,
       status: 'rented',
       renterUserId: user.id,
+      renterEmail: dbUser?.email ?? '',
       renterName: dto.renterName,
       driverLicense: dto.driverLicense,
       drivingExperience: dto.drivingExperience,
@@ -132,6 +138,7 @@ export class CarsService {
       ...existing,
       status: 'available',
       renterUserId: '',
+      renterEmail: '',
       renterName: '',
       driverLicense: '',
       drivingExperience: null,

@@ -62,6 +62,14 @@
                 <td class="car-actions">
                   @if (isStaff()) {
                     <button
+                      class="button button-small button-outline"
+                      type="button"
+                      (click)="openRenterDetails(car)"
+                      [disabled]="saving()"
+                    >
+                      Данные
+                    </button>
+                    <button
                       class="button button-small button-neutral"
                       type="button"
                       (click)="returnCar(car)"
@@ -86,3 +94,6 @@
     </section>
   </div>
 </main>
+@if (isStaff()) {
+  <crm-renter-details></crm-renter-details>
+}

@@ -725,6 +725,28 @@ crm-auth {
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
+.details-list {
+  margin: 0;
+}
+.details-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.details-list > div:last-child {
+  border-bottom: 0;
+}
+.details-list dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.details-list dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
 
 /* ===== Страница 404 ===== */
 .not-found {

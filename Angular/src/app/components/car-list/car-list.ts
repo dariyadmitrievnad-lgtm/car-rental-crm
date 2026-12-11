@@ -12,6 +12,7 @@ export class CarList {
   @Output() edit = new EventEmitter<Car>();
   @Output() rent = new EventEmitter<Car>();
   @Output() returned = new EventEmitter<Car>();
+  @Output() viewRenter = new EventEmitter<Car>();
   @Output() deleteClick = new EventEmitter<Car>();
   search = '';
   statusFilter = '';

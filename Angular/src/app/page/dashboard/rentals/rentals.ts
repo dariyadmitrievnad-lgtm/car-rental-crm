@@ -1,13 +1,15 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../../shared/services/auth.service';
 import { CarsService } from '../../../shared/services/cars.service';
 import { Car } from '../../../shared/interfaces/car';
 import { extractServerError } from '../../../shared/constants';
+import { RenterDetails } from '../../../components/renter-details/renter-details';
 
 @Component({ selector: 'crm-rentals', templateUrl: './rentals.html', standalone: false })
 export class Rentals implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly carsService = inject(CarsService);
+  @ViewChild(RenterDetails) renterDetails?: RenterDetails;
   readonly isStaff = this.auth.isStaff;
   readonly currentUser = this.auth.currentUser;
   readonly cars = signal<Car[]>([]);
@@ -41,6 +43,11 @@ export class Rentals implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  openRenterDetails(car: Car): void {
+    if (!this.isStaff() || car.status !== 'rented') return;
+    this.renterDetails?.open(car);
   }
 
   returnCar(car: Car): void {

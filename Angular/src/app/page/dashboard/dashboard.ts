@@ -5,6 +5,7 @@ import { Car, CarFormData, RentalFormData } from '../../shared/interfaces/car';
 import { extractServerError } from '../../shared/constants';
 import { CarForm } from '../../components/car-form/car-form';
 import { RentalForm } from '../../components/rental-form/rental-form';
+import { RenterDetails } from '../../components/renter-details/renter-details';
 
 @Component({ selector: 'crm-dashboard', templateUrl: './dashboard.html', standalone: false })
 export class Dashboard implements OnInit {
@@ -12,6 +13,7 @@ export class Dashboard implements OnInit {
   private readonly carsService = inject(CarsService);
   @ViewChild(CarForm) carForm!: CarForm;
   @ViewChild(RentalForm) rentalForm!: RentalForm;
+  @ViewChild(RenterDetails) renterDetails?: RenterDetails;
   @ViewChild('deleteDialog') deleteDialog!: ElementRef<HTMLDialogElement>;
   readonly isStaff = this.auth.isStaff;
   readonly isAdmin = this.auth.isAdmin;
@@ -57,6 +59,11 @@ export class Dashboard implements OnInit {
   openRentForm(car: Car | null = null): void {
     this.formError.set('');
     this.rentalForm.open(car);
+  }
+
+  openRenterDetails(car: Car): void {
+    if (!this.isStaff() || car.status !== 'rented') return;
+    this.renterDetails?.open(car);
   }
 
   saveCar(data: CarFormData): void {

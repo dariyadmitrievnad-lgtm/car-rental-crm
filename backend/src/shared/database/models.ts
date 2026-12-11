@@ -19,6 +19,7 @@ export interface CarDbRecord {
   pricePerDay: number;
   status: CarStatus;
   renterUserId: string;
+  renterEmail: string;
   renterName: string;
   driverLicense: string;
   drivingExperience: number | null;

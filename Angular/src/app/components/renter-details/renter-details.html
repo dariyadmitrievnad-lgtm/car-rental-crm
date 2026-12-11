@@ -1,0 +1,48 @@
+<dialog #detailsDialog class="modal modal-small" aria-labelledby="renter-details-title">
+  <div class="modal-heading">
+    <h2 id="renter-details-title">Данные арендатора</h2>
+    <button
+      class="dismiss-button"
+      type="button"
+      aria-label="Закрыть окно с данными арендатора"
+      (click)="close()"
+    >
+      ×
+    </button>
+  </div>
+  @if (car) {
+    <p class="modal-description">
+      {{ car.brand }} {{ car.model }} · {{ car.plateNumber }} ·
+      {{ car.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+    </p>
+    <dl class="details-list">
+      <div>
+        <dt>ФИО водителя</dt>
+        <dd>{{ car.renterName || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Водительское удостоверение</dt>
+        <dd>{{ car.driverLicense || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Стаж вождения</dt>
+        <dd>{{ formatExperience(car.drivingExperience) }}</dd>
+      </div>
+      <div>
+        <dt>Телефон</dt>
+        <dd>{{ car.renterPhone || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Email аккаунта</dt>
+        <dd>{{ car.renterEmail || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Вернуть до</dt>
+        <dd>{{ car.returnDate ? (car.returnDate | date: 'dd.MM.yyyy') : '—' }}</dd>
+      </div>
+    </dl>
+  }
+  <div class="modal-actions">
+    <button class="button button-neutral" type="button" (click)="close()">Закрыть</button>
+  </div>
+</dialog>
