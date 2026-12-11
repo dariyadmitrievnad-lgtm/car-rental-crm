@@ -1,0 +1,36 @@
+<section class="auth-card" aria-labelledby="login-title">
+  <div class="auth-heading">
+    <p class="eyebrow">Личный кабинет</p>
+    <h1 id="login-title">Вход в систему</h1>
+    <p>Введите данные вашего аккаунта.</p>
+  </div>
+  @if (registered) {
+    <p class="notice notice-success" role="status">Аккаунт создан. Теперь можно войти.</p>
+  }
+  @if (error()) {
+    <p class="notice notice-error" role="alert">{{ error() }}</p>
+  }
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <main-input
+      inputId="login-email"
+      label="Email"
+      type="email"
+      placeholder="name@example.com"
+      autocomplete="username"
+      [control]="form.controls.email"
+    ></main-input>
+    <main-input
+      inputId="login-password"
+      label="Пароль"
+      type="password"
+      placeholder="Введите пароль"
+      autocomplete="current-password"
+      [control]="form.controls.password"
+    ></main-input>
+    <main-button
+      [title]="loading() ? 'Входим…' : 'Войти'"
+      [disabled]="form.invalid || loading()"
+    ></main-button>
+  </form>
+  <p class="auth-switch">Ещё нет аккаунта? <a routerLink="/auth/register">Зарегистрироваться</a></p>
+</section>

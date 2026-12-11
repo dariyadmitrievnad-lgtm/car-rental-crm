@@ -1,0 +1,61 @@
+<dialog #rentDialog class="modal" aria-labelledby="rent-dialog-title">
+  <div class="modal-heading">
+    <h2 id="rent-dialog-title">Оформить аренду</h2>
+    <button
+      class="dismiss-button"
+      type="button"
+      aria-label="Закрыть форму аренды"
+      (click)="rentDialog.close()"
+      [disabled]="saving"
+    >
+      ×
+    </button>
+  </div>
+  <p class="modal-description">
+    {{ selectedCar?.brand }} {{ selectedCar?.model }} ·
+    {{ selectedCar?.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+  </p>
+  @if (validationError() || error) {
+    <p class="notice notice-error" role="alert">{{ validationError() || error }}</p>
+  }
+  <form #rentForm="ngForm" (ngSubmit)="onSubmit(rentForm)" novalidate>
+    <div class="form-field">
+      <label for="renter-name">Имя клиента</label
+      ><input
+        id="renter-name"
+        name="renterName"
+        [(ngModel)]="rent.renterName"
+        required
+        minlength="2"
+        maxlength="60"
+        placeholder="Имя и фамилия"
+      />
+    </div>
+    <div class="form-field">
+      <label for="return-date">Дата возврата</label
+      ><input
+        id="return-date"
+        name="returnDate"
+        type="date"
+        [(ngModel)]="rent.returnDate"
+        required
+        [min]="today"
+      />
+    </div>
+    @if (rentForm.invalid && rentForm.submitted) {
+      <p class="field-error form-error">Укажите имя клиента и дату возврата.</p>
+    }
+    <div class="modal-actions">
+      <button
+        class="button button-neutral"
+        type="button"
+        (click)="rentDialog.close()"
+        [disabled]="saving"
+      >
+        Отмена</button
+      ><button class="button button-primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Сохраняем…' : 'Оформить аренду' }}
+      </button>
+    </div>
+  </form>
+</dialog>

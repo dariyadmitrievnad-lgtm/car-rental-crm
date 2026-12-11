@@ -1,0 +1,100 @@
+<dialog #carDialog class="modal" aria-labelledby="car-dialog-title">
+  <div class="modal-heading">
+    <h2 id="car-dialog-title">
+      {{ selectedCar ? 'Редактировать автомобиль' : 'Добавить автомобиль' }}
+    </h2>
+    <button
+      class="dismiss-button"
+      type="button"
+      aria-label="Закрыть форму автомобиля"
+      (click)="carDialog.close()"
+      [disabled]="saving"
+    >
+      ×
+    </button>
+  </div>
+  <p class="modal-description">Основная информация и стоимость аренды за сутки.</p>
+  @if (error) {
+    <p class="notice notice-error" role="alert">{{ error }}</p>
+  }
+  <form #carForm="ngForm" (ngSubmit)="onSubmit(carForm)" novalidate>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="car-brand">Марка</label
+        ><input
+          id="car-brand"
+          name="brand"
+          [(ngModel)]="draft.brand"
+          required
+          maxlength="30"
+          placeholder="Kia"
+        />
+      </div>
+      <div class="form-field">
+        <label for="car-model">Модель</label
+        ><input
+          id="car-model"
+          name="model"
+          [(ngModel)]="draft.model"
+          required
+          maxlength="30"
+          placeholder="Rio"
+        />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="car-year">Год выпуска</label
+        ><input
+          id="car-year"
+          name="year"
+          type="number"
+          [(ngModel)]="draft.year"
+          required
+          min="2000"
+          [max]="currentYear"
+        />
+      </div>
+      <div class="form-field">
+        <label for="car-plate">Госномер</label
+        ><input
+          id="car-plate"
+          class="uppercase-input"
+          name="plateNumber"
+          [(ngModel)]="draft.plateNumber"
+          required
+          [pattern]="platePattern"
+          maxlength="9"
+          placeholder="А123ВС77"
+        /><small class="field-hint">Российский номер, например А123ВС77</small>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="car-price">Стоимость за сутки, ₽</label
+      ><input
+        id="car-price"
+        name="pricePerDay"
+        type="number"
+        [(ngModel)]="draft.pricePerDay"
+        required
+        min="1"
+        max="100000"
+      />
+    </div>
+    @if (carForm.invalid && carForm.submitted) {
+      <p class="field-error form-error">Заполните все поля. Проверьте год, госномер и стоимость.</p>
+    }
+    <div class="modal-actions">
+      <button
+        class="button button-neutral"
+        type="button"
+        (click)="carDialog.close()"
+        [disabled]="saving"
+      >
+        Отмена</button
+      ><button class="button button-primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Сохраняем…' : 'Сохранить' }}
+      </button>
+    </div>
+  </form>
+</dialog>

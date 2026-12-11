@@ -1,0 +1,144 @@
+<section class="fleet-panel" aria-label="Список автомобилей">
+  <div class="table-toolbar">
+    <div class="search-input">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 4 4" />
+      </svg>
+      <input
+        name="search"
+        type="search"
+        aria-label="Поиск по марке, модели или номеру"
+        placeholder="Марка, модель или госномер"
+        [(ngModel)]="search"
+      />
+    </div>
+    <main-select
+      label="Фильтр по статусу"
+      [(value)]="statusFilter"
+      [options]="statusOptions"
+    ></main-select>
+  </div>
+  @if (loading) {
+    <p class="empty-state" role="status">Загружаем автомобили…</p>
+  } @else if (filteredCars.length) {
+    <table class="car-table">
+      <thead>
+        <tr>
+          <th scope="col">Автомобиль</th>
+          <th scope="col">Госномер</th>
+          <th scope="col">Тариф / сутки</th>
+          <th scope="col">Статус</th>
+          <th scope="col" class="actions-heading">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (car of filteredCars; track car.id) {
+          <tr>
+            <td class="car-name">
+              <strong>{{ car.brand }} {{ car.model }}</strong
+              ><span>{{ car.year }} год</span>
+            </td>
+            <td data-label="Госномер">
+              <span class="plate-number">{{ car.plateNumber }}</span>
+            </td>
+            <td data-label="Тариф / сутки" class="car-price">
+              {{ car.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }}
+            </td>
+            <td data-label="Статус" class="car-status">
+              <div>
+                <span class="status-badge" [class.badge-rented]="car.status === 'rented'"
+                  ><i class="status-dot" aria-hidden="true"></i>{{ car.status | carStatus }}</span
+                >
+                @if (car.status === 'rented') {
+                  <small
+                    >{{ car.renterName }}<br />до {{ car.returnDate | date: 'dd.MM.yyyy' }}</small
+                  >
+                }
+              </div>
+            </td>
+            <td class="car-actions">
+              @if (car.status === 'available') {
+                <button
+                  class="button button-small button-outline"
+                  type="button"
+                  (click)="rent.emit(car)"
+                  [disabled]="saving"
+                >
+                  Оформить
+                </button>
+              } @else {
+                <button
+                  class="button button-small button-neutral"
+                  type="button"
+                  (click)="returned.emit(car)"
+                  [disabled]="saving"
+                >
+                  Вернуть
+                </button>
+              }
+              <button
+                class="icon-button"
+                type="button"
+                [attr.aria-label]="'Редактировать ' + car.brand + ' ' + car.model"
+                title="Редактировать"
+                (click)="edit.emit(car)"
+                [disabled]="saving"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z" />
+                </svg>
+              </button>
+              <button
+                class="icon-button delete-button"
+                type="button"
+                [attr.aria-label]="'Удалить ' + car.brand + ' ' + car.model"
+                [title]="
+                  car.status === 'rented' ? 'Сначала верните автомобиль из аренды' : 'Удалить'
+                "
+                (click)="deleteClick.emit(car)"
+                [disabled]="saving || car.status === 'rented'"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="empty-state">
+      <h2>{{ cars.length ? 'Ничего не найдено' : 'В автопарке пока пусто' }}</h2>
+      <p>
+        {{
+          cars.length
+            ? 'Попробуйте другой запрос или измените статус.'
+            : 'Добавьте первый автомобиль, чтобы начать работу.'
+        }}
+      </p>
+    </div>
+  }
+  <div class="table-footer">
+    Показано {{ loading ? '—' : filteredCars.length }} из {{ cars.length }} автомобилей
+  </div>
+</section>

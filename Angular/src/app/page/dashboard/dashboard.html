@@ -1,0 +1,100 @@
+<main class="container page-content">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Рабочее пространство</p>
+      <h1>Автопарк</h1>
+      <p class="page-description">Автомобили, тарифы и текущая аренда.</p>
+    </div>
+    <button
+      class="button button-primary"
+      type="button"
+      (click)="openCarForm()"
+      [disabled]="saving()"
+    >
+      <span aria-hidden="true">+</span> Добавить автомобиль
+    </button>
+  </div>
+
+  <crm-fleet-summary [cars]="cars()"></crm-fleet-summary>
+  @if (notice()) {
+    <div class="notice notice-success" role="status">
+      <span>{{ notice() }}</span
+      ><button
+        type="button"
+        class="dismiss-button"
+        aria-label="Закрыть уведомление"
+        (click)="notice.set('')"
+      >
+        ×
+      </button>
+    </div>
+  }
+  @if (loadError()) {
+    <div class="notice notice-error" role="alert">
+      <span>{{ loadError() }}</span
+      ><button type="button" class="text-button" (click)="loadCars()">Повторить</button>
+    </div>
+  }
+  @if (actionError()) {
+    <div class="notice notice-error" role="alert">
+      <span>{{ actionError() }}</span
+      ><button
+        type="button"
+        class="dismiss-button"
+        aria-label="Закрыть сообщение об ошибке"
+        (click)="actionError.set('')"
+      >
+        ×
+      </button>
+    </div>
+  }
+  <crm-car-list
+    [cars]="cars()"
+    [saving]="saving()"
+    [loading]="loading()"
+    (edit)="openCarForm($event)"
+    (rent)="openRentForm($event)"
+    (returned)="returnCar($event)"
+    (deleteClick)="openDeleteForm($event)"
+  ></crm-car-list>
+</main>
+<footer class="container page-footer">АвтоПрокат <span>Учёт автомобилей и аренды</span></footer>
+<crm-car-form [saving]="saving()" [error]="formError()" (save)="saveCar($event)"></crm-car-form>
+<crm-rental-form
+  [saving]="saving()"
+  [error]="formError()"
+  (save)="saveRent($event)"
+></crm-rental-form>
+<dialog #deleteDialog class="modal modal-small" aria-labelledby="delete-dialog-title">
+  <div class="modal-heading">
+    <h2 id="delete-dialog-title">Удалить автомобиль?</h2>
+    <button
+      class="dismiss-button"
+      type="button"
+      aria-label="Закрыть подтверждение удаления"
+      (click)="deleteDialog.close()"
+      [disabled]="saving()"
+    >
+      ×
+    </button>
+  </div>
+  <p class="modal-description">
+    {{ selectedCar?.brand }} {{ selectedCar?.model }}, {{ selectedCar?.plateNumber }} будет удалён
+    из автопарка.
+  </p>
+  @if (formError()) {
+    <p class="notice notice-error" role="alert">{{ formError() }}</p>
+  }
+  <div class="modal-actions">
+    <button
+      class="button button-neutral"
+      type="button"
+      (click)="deleteDialog.close()"
+      [disabled]="saving()"
+    >
+      Отмена</button
+    ><button class="button button-danger" type="button" (click)="deleteCar()" [disabled]="saving()">
+      {{ saving() ? 'Удаляем…' : 'Удалить' }}
+    </button>
+  </div>
+</dialog>

@@ -1,0 +1,13 @@
+<div class="fleet-summary" aria-label="Сводка автопарка">
+  <span
+    >Всего <strong>{{ cars.length }}</strong></span
+  >
+  <span
+    ><i class="status-dot dot-green" aria-hidden="true"></i>Свободно
+    <strong>{{ availableCount }}</strong></span
+  >
+  <span
+    ><i class="status-dot dot-orange" aria-hidden="true"></i>В аренде
+    <strong>{{ cars.length - availableCount }}</strong></span
+  >
+</div>

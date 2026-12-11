@@ -1,0 +1,78 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Алексей Смирнов",
+      "email": "manager@example.com",
+      "passwordHash": "bd53a4777caf88ba89ba159d8ab63049:7068bcb6073d857df96f126d16d62fdb1e22901b01ee801ed938df97794c234b9e89c63f95ccf62aefe16fbc66d4ab5dd011f353b4bf115c74ab15f42d612af5"
+    }
+  ],
+  "cars": [
+    {
+      "id": "car-1",
+      "brand": "Kia",
+      "model": "Rio",
+      "year": 2021,
+      "plateNumber": "А123ВС77",
+      "pricePerDay": 2100,
+      "status": "available",
+      "renterName": "",
+      "returnDate": ""
+    },
+    {
+      "id": "car-2",
+      "brand": "Hyundai",
+      "model": "Solaris",
+      "year": 2020,
+      "plateNumber": "В456ЕК77",
+      "pricePerDay": 2000,
+      "status": "rented",
+      "renterName": "Иван Петров",
+      "returnDate": "2026-12-20"
+    },
+    {
+      "id": "car-3",
+      "brand": "Skoda",
+      "model": "Rapid",
+      "year": 2022,
+      "plateNumber": "Е789КМ77",
+      "pricePerDay": 2600,
+      "status": "available",
+      "renterName": "",
+      "returnDate": ""
+    },
+    {
+      "id": "car-4",
+      "brand": "Renault",
+      "model": "Logan",
+      "year": 2019,
+      "plateNumber": "К234НО77",
+      "pricePerDay": 1800,
+      "status": "available",
+      "renterName": "",
+      "returnDate": ""
+    },
+    {
+      "id": "car-5",
+      "brand": "Lada",
+      "model": "Vesta",
+      "year": 2022,
+      "plateNumber": "М567РС77",
+      "pricePerDay": 2200,
+      "status": "rented",
+      "renterName": "Ольга Кузнецова",
+      "returnDate": "2026-12-25"
+    },
+    {
+      "id": "car-6",
+      "brand": "Ford",
+      "model": "Focus",
+      "year": 2018,
+      "plateNumber": "Н890ТУ77",
+      "pricePerDay": 2300,
+      "status": "available",
+      "renterName": "",
+      "returnDate": ""
+    }
+  ]
+}

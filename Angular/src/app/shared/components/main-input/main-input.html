@@ -1,0 +1,19 @@
+<div class="form-field">
+  <label [for]="inputId">{{ label }}</label>
+  <input
+    [id]="inputId"
+    [type]="type"
+    [formControl]="control"
+    [placeholder]="placeholder"
+    [attr.autocomplete]="autocomplete"
+    [class.input-invalid]="!!errorText"
+    [attr.aria-invalid]="errorText ? 'true' : null"
+    [attr.aria-describedby]="errorText ? inputId + '-error' : null"
+  />
+  @if (control.pending && pendingText) {
+    <small class="field-hint">{{ pendingText }}</small>
+  }
+  @if (errorText) {
+    <small class="field-error" [id]="inputId + '-error'">{{ errorText }}</small>
+  }
+</div>

@@ -1,0 +1,18 @@
+{
+  "name": "car-rental-crm",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "start": "npm --prefix Angular run start --",
+    "json": "npm --prefix backend run json",
+    "server": "npm --prefix backend run start:dev",
+    "dev": "concurrently --kill-others -n ANGULAR,JSON,BACK -c cyan,magenta,green \"npm run start\" \"npm run json\" \"npm run server\"",
+    "build:frontend": "npm --prefix Angular run build --",
+    "build:backend": "npm --prefix backend run build",
+    "build": "npm run build:frontend && npm run build:backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

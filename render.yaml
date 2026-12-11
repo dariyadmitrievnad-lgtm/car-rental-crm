@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: car-rental-crm
+    runtime: docker
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JSON_SERVER_URL
+        value: http://127.0.0.1:3001

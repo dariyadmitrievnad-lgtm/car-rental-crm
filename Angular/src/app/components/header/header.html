@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container header-content">
+    <a class="brand" routerLink="/"><span class="brand-mark">АП</span>АвтоПрокат</a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Автопарк</a>
+      <a routerLink="/rentals" routerLinkActive="active">Аренды</a>
+    </nav>
+    <div class="user-menu">
+      <span class="header-date">{{ today | date: 'd MMMM yyyy' }}</span>
+      <div class="profile-menu" crmDropdown #menu="crmDropdown">
+        <button
+          type="button"
+          class="profile-toggle"
+          [attr.aria-expanded]="menu.isOpen"
+          aria-label="Меню пользователя"
+        >
+          <span class="user-avatar" aria-hidden="true">{{ user()?.name?.charAt(0) }}</span
+          ><span class="user-name">{{ user()?.name }}</span
+          ><span aria-hidden="true">⌄</span>
+        </button>
+        <div class="profile-dropdown">
+          <p>{{ user()?.email }}</p>
+          <button type="button" (click)="logout()">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

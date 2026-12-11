@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+.idea
+.git
+*.log
+.DS_Store
+Thumbs.db
+README.md
+LABS.md
