@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, signal } from '@angular/core';
 import { Car } from '../../shared/interfaces/car';
 
 @Component({
@@ -8,10 +8,10 @@ import { Car } from '../../shared/interfaces/car';
 })
 export class RenterDetails {
   @ViewChild('detailsDialog') dialog!: ElementRef<HTMLDialogElement>;
-  car: Car | null = null;
+  readonly car = signal<Car | null>(null);
 
   open(car: Car): void {
-    this.car = car;
+    this.car.set(car);
     this.dialog.nativeElement.showModal();
   }
 

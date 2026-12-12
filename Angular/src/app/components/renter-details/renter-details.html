@@ -10,35 +10,35 @@
       ×
     </button>
   </div>
-  @if (car) {
+  @if (car(); as currentCar) {
     <p class="modal-description">
-      {{ car.brand }} {{ car.model }} · {{ car.plateNumber }} ·
-      {{ car.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
+      {{ currentCar.brand }} {{ currentCar.model }} · {{ currentCar.plateNumber }} ·
+      {{ currentCar.pricePerDay | currency: 'RUB' : 'symbol-narrow' : '1.0-0' }} / сутки
     </p>
     <dl class="details-list">
       <div>
         <dt>ФИО водителя</dt>
-        <dd>{{ car.renterName || '—' }}</dd>
+        <dd>{{ currentCar.renterName || '—' }}</dd>
       </div>
       <div>
         <dt>Водительское удостоверение</dt>
-        <dd>{{ car.driverLicense || '—' }}</dd>
+        <dd>{{ currentCar.driverLicense || '—' }}</dd>
       </div>
       <div>
         <dt>Стаж вождения</dt>
-        <dd>{{ formatExperience(car.drivingExperience) }}</dd>
+        <dd>{{ formatExperience(currentCar.drivingExperience) }}</dd>
       </div>
       <div>
         <dt>Телефон</dt>
-        <dd>{{ car.renterPhone || '—' }}</dd>
+        <dd>{{ currentCar.renterPhone || '—' }}</dd>
       </div>
       <div>
         <dt>Email аккаунта</dt>
-        <dd>{{ car.renterEmail || '—' }}</dd>
+        <dd>{{ currentCar.renterEmail || '—' }}</dd>
       </div>
       <div>
         <dt>Вернуть до</dt>
-        <dd>{{ car.returnDate ? (car.returnDate | date: 'dd.MM.yyyy') : '—' }}</dd>
+        <dd>{{ currentCar.returnDate ? (currentCar.returnDate | date: 'dd.MM.yyyy') : '—' }}</dd>
       </div>
     </dl>
   }
