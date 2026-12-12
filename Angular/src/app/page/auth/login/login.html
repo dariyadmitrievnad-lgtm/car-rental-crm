@@ -32,5 +32,25 @@
       [disabled]="form.invalid || loading()"
     ></main-button>
   </form>
+  <section class="demo-accounts" aria-label="Тестовые аккаунты">
+    <p class="demo-accounts-title">Тестовые аккаунты</p>
+    @for (acc of demoAccounts; track acc.email) {
+      <div class="demo-account-row">
+        <div class="demo-account-info">
+          <strong>{{ acc.role }}</strong>
+          <span>{{ acc.email }} / {{ acc.password }}</span>
+        </div>
+        <button
+          type="button"
+          class="button button-small button-neutral"
+          (click)="fillDemo(acc.email, acc.password)"
+          [disabled]="loading()"
+        >
+          Подставить
+        </button>
+      </div>
+    }
+    <p class="demo-accounts-note">Для входа как клиент зарегистрируйте новый аккаунт.</p>
+  </section>
   <p class="auth-switch">Ещё нет аккаунта? <a routerLink="/auth/register">Зарегистрироваться</a></p>
 </section>

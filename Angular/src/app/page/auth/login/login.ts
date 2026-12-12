@@ -14,6 +14,10 @@ export class Login {
   readonly registered = inject(ActivatedRoute).snapshot.queryParamMap.has('registered');
   readonly loading = signal(false);
   readonly error = signal('');
+  readonly demoAccounts = [
+    { role: 'Администратор', email: 'admin@example.com', password: 'admin123' },
+    { role: 'Менеджер', email: 'manager@example.com', password: 'manager123' },
+  ];
   readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -24,6 +28,12 @@ export class Login {
       validators: [Validators.required, Validators.minLength(6)],
     }),
   });
+
+  fillDemo(email: string, password: string): void {
+    this.error.set('');
+    this.form.patchValue({ email, password });
+    this.form.markAllAsTouched();
+  }
 
   onSubmit(): void {
     this.form.markAllAsTouched();

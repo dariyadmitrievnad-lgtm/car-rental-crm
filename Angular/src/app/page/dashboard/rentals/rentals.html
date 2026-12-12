@@ -11,8 +11,29 @@
         }}
       </p>
     </div>
+    <button
+      class="button button-primary"
+      type="button"
+      (click)="openRentForm()"
+      [disabled]="saving() || !availableCars().length"
+    >
+      Оформить аренду
+    </button>
   </div>
   <div class="rentals-content">
+    @if (notice()) {
+      <div class="notice notice-success" role="status">
+        <span>{{ notice() }}</span>
+        <button
+          type="button"
+          class="dismiss-button"
+          aria-label="Закрыть уведомление"
+          (click)="notice.set('')"
+        >
+          ×
+        </button>
+      </div>
+    }
     @if (loadError()) {
       <div class="notice notice-error" role="alert">
         <span>{{ loadError() }}</span>
@@ -89,12 +110,19 @@
       } @else {
         <div class="empty-state">
           <h2>{{ isStaff() ? 'Активных аренд нет' : 'У вас пока нет активных аренд' }}</h2>
-          <p>Оформить аренду можно на странице «Автопарк».</p>
+          <p>Нажмите «Оформить аренду» или выберите автомобиль на странице «Автопарк».</p>
         </div>
       }
     </section>
   </div>
 </main>
+<crm-rental-form
+  [availableCars]="availableCars()"
+  [defaultRenterName]="isStaff() ? '' : (currentUser()?.name ?? '')"
+  [saving]="saving()"
+  [error]="formError()"
+  (save)="saveRent($event)"
+></crm-rental-form>
 @if (isStaff()) {
   <crm-renter-details></crm-renter-details>
 }

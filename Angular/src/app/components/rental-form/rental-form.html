@@ -54,11 +54,10 @@
           name="driverLicense"
           [(ngModel)]="rent.driverLicense"
           required
-          [pattern]="licensePattern"
-          maxlength="12"
+          maxlength="20"
           placeholder="77 12 345678"
         />
-        <small class="field-hint">10 цифр, например 77 12 345678</small>
+        <small class="field-hint">Например: 77 12 345678 или 77 АА 123456</small>
       </div>
       <div class="form-field">
         <label for="driving-experience">Стаж вождения, лет</label>
@@ -68,7 +67,7 @@
           type="number"
           [(ngModel)]="rent.drivingExperience"
           required
-          min="1"
+          min="0"
           max="70"
         />
       </div>
@@ -82,7 +81,6 @@
           type="tel"
           [(ngModel)]="rent.renterPhone"
           required
-          [pattern]="phonePattern"
           maxlength="20"
           placeholder="+7 (999) 123-45-67"
         />
@@ -99,11 +97,6 @@
         />
       </div>
     </div>
-    @if (rentForm.invalid && rentForm.submitted) {
-      <p class="field-error form-error">
-        Проверьте выбранный автомобиль, ФИО, права (10 цифр), стаж, телефон и дату возврата.
-      </p>
-    }
     <div class="modal-actions">
       <button
         class="button button-neutral"

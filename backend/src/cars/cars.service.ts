@@ -12,12 +12,8 @@ import { CreateCarDto } from './dto/create-car.dto';
 import type { RentCarDto } from './dto/rent-car.dto';
 import type { UpdateCarDto } from './dto/update-car.dto';
 
-function getTodayDateString(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+function getMinReturnDateString(): string {
+  return new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 @Injectable()
@@ -103,7 +99,7 @@ export class CarsService {
     if (existing.status === 'rented') {
       throw new ConflictException('Автомобиль уже находится в аренде.');
     }
-    if (dto.returnDate < getTodayDateString()) {
+    if (dto.returnDate < getMinReturnDateString()) {
       throw new BadRequestException('Дата возврата не может быть в прошлом.');
     }
 
