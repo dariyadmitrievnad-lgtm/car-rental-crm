@@ -26,6 +26,7 @@
 }
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--text);
   background: var(--page);
   font: 14px/1.55 'Segoe UI', Arial, sans-serif;
@@ -182,6 +183,7 @@ a:focus-visible {
   top: calc(100% + 12px);
   z-index: 5;
   min-width: 210px;
+  max-width: calc(100vw - 32px);
   padding: 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -415,7 +417,7 @@ input.input-invalid {
 /* ===== Вход и регистрация ===== */
 crm-auth {
   display: block;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: radial-gradient(circle at 20% 0%, #2f3644, #14171d 70%);
 }
 .auth-main {
@@ -492,8 +494,10 @@ crm-auth {
 }
 .page-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding-bottom: 25px;
   color: var(--muted);
   font-size: 10px;
@@ -540,7 +544,8 @@ crm-auth {
 
 /* ===== Таблица ===== */
 .fleet-panel {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-large);
   background: var(--surface);
@@ -633,6 +638,18 @@ crm-auth {
 .car-status {
   min-width: 153px;
 }
+.renter-cell {
+  text-align: left;
+}
+.renter-cell strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.renter-cell small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
 .car-status small {
   display: block;
   margin-top: 5px;
@@ -690,7 +707,8 @@ crm-auth {
 .modal {
   width: 470px;
   max-width: calc(100% - 32px);
-  max-height: calc(100% - 48px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   margin: auto;
   padding: 27px;
   border: 0;
@@ -746,6 +764,7 @@ crm-auth {
   margin: 0;
   font-weight: 600;
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
 /* ===== Страница 404 ===== */
@@ -773,50 +792,27 @@ crm-auth {
 }
 
 /* ===== Планшет ===== */
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .container {
     width: calc(100% - 40px);
   }
   .header-content {
-    gap: 30px;
+    gap: 24px;
+  }
+  .header-date {
+    display: none;
   }
   .car-table th,
   .car-table td {
-    padding-inline: 15px;
+    padding: 14px 14px;
   }
 }
 
-/* ===== Телефон ===== */
-@media (max-width: 720px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-  h1 {
-    font-size: 26px;
-  }
-  .site-header {
-    height: 66px;
-  }
-  .header-content {
-    gap: 18px;
-  }
-  .brand {
-    font-size: 16px;
-  }
-  .user-name,
-  .header-date,
-  .header-description {
-    display: none;
-  }
-  .page-content {
-    padding-top: 27px;
-  }
+/* ===== Планшет (портрет) и переход в карточки ===== */
+@media (max-width: 860px) {
   .page-heading {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .fleet-summary {
-    margin: 22px 0;
   }
   .table-toolbar {
     flex-wrap: wrap;
@@ -826,6 +822,9 @@ crm-auth {
   .table-toolbar main-select,
   .table-toolbar select {
     width: 100%;
+  }
+  .fleet-panel {
+    overflow-x: visible;
   }
   .car-table,
   .car-table tbody,
@@ -841,49 +840,153 @@ crm-auth {
     padding: 16px;
     border-top: 1px solid var(--border);
   }
+  .car-table tbody tr:first-child {
+    border-top: 0;
+  }
   .car-table td {
     padding: 7px 0;
     border: 0;
   }
   .car-table td[data-label] {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
   }
   .car-table td[data-label]::before {
     content: attr(data-label);
+    flex-shrink: 0;
     color: var(--muted);
     font-size: 12px;
   }
   .car-status > div,
-  .car-actions {
+  .renter-cell {
     text-align: right;
   }
   .car-actions {
-    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
     text-align: left;
+    white-space: normal;
+  }
+  .car-actions .button {
+    margin-right: 0;
   }
   .table-footer {
     padding: 13px 16px;
   }
+}
+
+/* ===== Телефон ===== */
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .site-header {
+    height: auto;
+    min-height: 62px;
+    padding: 10px 0 14px;
+  }
+  .header-content {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .main-nav {
+    gap: 16px;
+  }
+  .main-nav a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .user-name,
+  .header-description {
+    display: none;
+  }
+  .page-content {
+    padding-top: 24px;
+  }
+  .page-heading > .button {
+    width: 100%;
+  }
+  .fleet-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+  }
+  .fleet-summary > span {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 12px;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
   .auth-main {
-    padding-top: 32px;
+    padding: 28px 14px 24px;
   }
   .auth-card {
-    padding: 27px 24px 0;
+    padding: 24px 20px 0;
   }
   .auth-switch {
-    margin-inline: -24px;
+    margin-inline: -20px;
   }
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
   .modal {
-    padding: 23px;
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    padding: 20px 18px;
+  }
+  .not-found {
+    padding: 56px 16px 40px;
   }
   .error-number {
-    font-size: 85px;
+    font-size: 76px;
+  }
+}
+
+/* ===== Узкий экран телефона ===== */
+@media (max-width: 440px) {
+  .brand {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .car-table td[data-label] {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .details-list > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .details-list dd {
+    text-align: left;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+  .modal-actions .button {
+    width: 100%;
   }
 }

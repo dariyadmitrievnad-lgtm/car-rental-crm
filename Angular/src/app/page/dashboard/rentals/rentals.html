@@ -50,13 +50,14 @@
                   <span class="plate-number">{{ car.plateNumber }}</span>
                 </td>
                 <td data-label="Водитель">
-                  <strong>{{ car.renterName }}</strong
-                  ><br />
-                  <small
-                    >ВУ {{ car.driverLicense }} · стаж {{ car.drivingExperience }} г.<br />{{
-                      car.renterPhone
-                    }}</small
-                  >
+                  <div class="renter-cell">
+                    <strong>{{ car.renterName }}</strong>
+                    <small
+                      >ВУ {{ car.driverLicense }} · стаж {{ car.drivingExperience }} г.<br />{{
+                        car.renterPhone
+                      }}</small
+                    >
+                  </div>
                 </td>
                 <td data-label="Вернуть до">{{ car.returnDate | date: 'dd.MM.yyyy' }}</td>
                 <td class="car-actions">
